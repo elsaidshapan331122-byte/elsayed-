@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج تسجيل بيانات</title>
+    <style>
+        :root {
+            --g-purple: #673ab7;
+            --g-bg: #f0ebf8;
+            --g-gray: #dadce0;
+            --text-main: #202124;
+            --error-red: #d93025;
+        }
+
+        body {
+            font-family: 'Google Sans', Roboto, Arial, sans-serif;
+            background-color: var(--g-bg);
+            margin: 0; padding: 12px;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .container { width: 100%; max-width: 640px; margin-top: 12px; }
+
+        .card {
+            background: #fff; border-radius: 8px; margin-bottom: 12px;
+            padding: 24px; border: 1px solid var(--g-gray);
+            box-shadow: 0 1px 2px rgba(60,64,67,0.3);
+            transition: border 0.3s;
+        }
+
+        .header-card { border-top: 10px solid var(--g-purple); }
+        
+        .title { font-size: 32px; font-weight: 400; margin: 0 0 10px 0; color: var(--text-main); }
+        .desc { font-size: 14px; color: var(--text-main); margin-bottom: 15px; }
+        .required-txt { color: var(--error-red); font-size: 14px; }
+
+        .q-title { font-size: 16px; font-weight: 400; margin-bottom: 20px; display: block; }
+        .star { color: var(--error-red); margin-right: 2px; }
+
+        .input-container { position: relative; width: 100%; max-width: 300px; }
+        
+        input {
+            width: 100%; border: none; border-bottom: 1px solid var(--g-gray);
+            padding: 8px 0; outline: none; font-size: 14px;
+            transition: border-bottom 0.2s;
+            background: transparent;
+        }
+
+        input:focus { border-bottom: 2px solid var(--g-purple); }
+
+        .error-msg {
+            color: var(--error-red); font-size: 12px; margin-top: 8px;
+            display: none; align-items: center;
+        }
+
+        .btn-submit {
+            background: var(--g-purple); color: white; border: none;
+            padding: 10px 24px; border-radius: 4px; font-weight: 500;
+            cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            font-size: 14px;
+        }
+
+        #success-page { display: none; text-align: right; }
+        .resubmit { color: #1a73e8; cursor: pointer; text-decoration: underline; font-size: 14px; margin-top: 15px; display: inline-block; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="main-form">
+    <div class="card header-card">
+        <h1 class="title">استبيان تسجيل البيانات</h1>
+        <p class="desc">يرجى ملء البيانات المطلوبة.</p>
+        <span class="required-txt">* مطلوب</span>
+    </div>
+
+    <div class="card" id="card-name">
+        <label class="q-title">الاسم الكامل <span class="star">*</span></label>
+        <div class="input-container">
+            <input type="text" id="in-name" placeholder="إجابتك">
+            <div class="error-msg" id="err-name">! هذا السؤال مطلوب</div>
+        </div>
+    </div>
+
+    <div class="card" id="card-id">
+        <label class="q-title">الرقم التعريفي (ID) <span class="star">*</span></label>
+        <div class="input-container">
+            <input type="text" id="in-id" placeholder="إجابتك">
+            <div class="error-msg" id="err-id">! هذا السؤال مطلوب</div>
+        </div>
+    </div>
+
+    <div style="display: flex; justify-content: flex-start; width: 100%;">
+        <button class="btn-submit" onclick="validate()">إرسال</button>
+    </div>
+</div>
+
+<div class="container" id="success-page">
+    <div class="card header-card">
+        <h1 class="title">استبيان تسجيل البيانات</h1>
+        <p style="margin: 20px 0; font-size: 14px;">تم تسجيل ردك.</p>
+        <span class="resubmit" onclick="location.reload()">إرسال رد آخر</span>
+    </div>
+</div>
+
+<script>
+    function validate() {
+        const n = document.getElementById('in-name');
+        const i = document.getElementById('in-id');
+        let valid = true;
+
+        if(!n.value.trim()) {
+            document.getElementById('err-name').style.display = 'flex';
+            document.getElementById('card-name').style.border = '1px solid var(--error-red)';
+            valid = false;
+        } else {
+            document.getElementById('err-name').style.display = 'none';
+            document.getElementById('card-name').style.border = '1px solid var(--g-gray)';
+        }
+
+        if(!i.value.trim()) {
+            document.getElementById('err-id').style.display = 'flex';
+            document.getElementById('card-id').style.border = '1px solid var(--error-red)';
+            valid = false;
+        } else {
+            document.getElementById('err-id').style.display = 'none';
+            document.getElementById('card-id').style.border = '1px solid var(--g-gray)';
+        }
+
+        if(valid) {
+            document.getElementById('main-form').style.display = 'none';
+            document.getElementById('success-page').style.display = 'block';
+            // لاحظ: لا يوجد أي كود هنا يخص الوقت أو التاريخ نهائياً.
+        }
+    }
+</script>
+</body>
+</html>
